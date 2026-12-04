@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Polifonía"
+description = "The multilingual cultural home of Polifonía, a university languages, arts and intercultural club in Tlemcen, Algeria. Events, community voices, club photography and membership."
+version = "1.0.0"
+id = "artifacts/polifonia"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23995
+
+[services.development]
+run = "pnpm --filter @workspace/polifonia run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/polifonia", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/polifonia/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23995"
+BASE_PATH = "/"
